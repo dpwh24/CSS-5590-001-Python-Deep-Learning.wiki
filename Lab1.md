@@ -124,5 +124,34 @@ Flight returns the flight id as well as collecting all of the above information 
 
 ## BeautifulSoup Table
 ### Objectives
+Download the wikipedia page for the List of state and territories of the US using the Request library. Parse the page using BeautifulSoup and extract information about the states and capitals to save in a file.
 
-
+### Method
+The source code of the wikipedia page was downloaded and converted into plain text using the requests library.
+```python
+url = "https://en.wikipedia.org/wiki/List_of_states_and_territories_of_the_United_States"
+source_code = requests.get(url)
+plain_text = source_code.text
+```
+The plain text is then parsed by the BeautifulSoup library. The `<table>` tag can then be searched for and all instances collected into a list. We're only interested in the first table, so we can look for the `<tbody>` tag within the first index to get the information for the States and their Capitals.
+```python
+soup = BeautifulSoup(plain_text, "html.parser")
+wiki_table = soup.findAll('table')  # grab the table tag
+table_body = wiki_table[0].find('tbody')  # we're only interested in the first table in the list collected
+```
+We can then gather a list of all rows using the `<tr>` tag, iterate over those rows, and subsequently locate and iterate over all the cells in that row using the `<td>` tag. Each extraction has extraneous whitespace removed and is concatenated on to the building result string separated by a tab character. At the end of each row, a new line character is concatenated on to the building string.
+```python
+rows = table_body.findAll('tr')
+row_string = ""
+for row in rows:
+    cols = row.findAll('td')
+    for col in cols:
+        row_string = row_string + "\t" + col.text.rstrip()
+    row_string = row_string + "\n"
+```
+Finally, a file is opened for writing, which has the constructed string written to it, and then closed so it can be accessed.
+```python
+file2 = open('states.txt', 'w')
+file2.write(row_string)
+file2.close()
+```
