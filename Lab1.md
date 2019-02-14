@@ -1,53 +1,63 @@
 # Lab 1
 
 ## Introduction
+The first lab assignment covers some introductory topics in the Python language; these topics include command line input processing, creating a dictionary from a list of tuples and using a list as the paired value, using sets to determine similar and exclusive membership in input entered lists, string manipulation to determine the longest substring without any repeating characters, creating a program demonstrating class implementation including single and  multiple inheritance, and using the Requests library to download information from a webpage and processing it with the BeautifulSoup libray.
+
+Josh Reeves prepared programs 1-4, David Walsh prepared programs 5 & 6, and edited program 1 to accept multiple lines of input. 
 
 ## 1. Bank Account
 
 ### Objectives
-Get transaction log from console
-
-Read through transactions to determine final balance
+Process a bank transaction log:
+* By pasting the log to the console
+* Process the transactions to determine and display the final balance
 
 ### Approach
-Balance is initialized to 0.
-
+To begin, the balance is initialized to 0 and an empty list is prepared to accept lines of input from the console.
 ```python 
 balance = 0
+lines = []
 ```
 
-The console prompts the user for a transaction in a loop until the user has no further transactions.
+Next, the console prompts the user to paste a transaction log. The log is terminated by entering a blank line.
 ```python
-while running:
-    transaction = input("Please enter your transaction:\n")
+while True:
+    line = input()
+    if line == '':
+        break
+    else:
+        lines.append(line)
+```
+
+The list of lines is iterated over, and split by a space character. If the first string in the transaction is Withdraw, the amount specified in the second part of the log is coerced to a floating point number and subtracted from the balance.
+```python
+for x in lines:
+
+    transaction = x
     current = transaction.split(' ')
-```
 
-If the first string in the transaction is Withdraw, remove the amount specified in the second string of the transaction.
-```python
+    # If withdraw, remove amount from balance
     if current[0] == "Withdraw":
-        balance -= int(current[1])
+        balance -= float(current[1])
 ```
 
-If the first string in the transaction is Deposit, add the amount specified in the second string of the transaction.
+If the first string in the transaction is Deposit, the amount specified in the second part of the log is coerced to a floating point number and added to the balance.
 ```python
     elif current[0] == "Deposit":
-        balance += int(current[1])
+        balance += float(current[1])
 ```
 
-Ask user if there are more transactions to make and loop if necessary.
+Finally, the account balance is printed to the console.
 ```python
-    answer = input("Would you like to continue making transactions?\n")
-    # If user answers no, quit looping
-    if answer[0].lower() == 'n':
-        running = False
+print("Total Balance: $%.2f" % balance)
 ```
-
-Finally, print the balance of the account.
-```python
-print("Total Balance: $", balance)
+### Input
+```text
+Deposit 300
+Deposit 250
+Withdraw 100
+Deposit 50
 ```
-
 
 ## 2. Tuples List
 
