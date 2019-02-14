@@ -2,17 +2,188 @@
 
 ## Introduction
 
-## Bank Account
-### Objectives
+## 1. Bank Account
 
-## Tuples List
 ### Objectives
+Get transaction log from console
 
-## Students
-### Objectives
+Read through transactions to determine final balance
 
-## Substring
+### Approach
+Balance is initialized to 0.
+
+```python 
+balance = 0
+```
+
+The console prompts the user for a transaction in a loop until the user has no further transactions.
+```python
+while running:
+    transaction = input("Please enter your transaction:\n")
+    current = transaction.split(' ')
+```
+
+If the first string in the transaction is Withdraw, remove the amount specified in the second string of the transaction.
+```python
+    if current[0] == "Withdraw":
+        balance -= int(current[1])
+```
+
+If the first string in the transaction is Deposit, add the amount specified in the second string of the transaction.
+```python
+    elif current[0] == "Deposit":
+        balance += int(current[1])
+```
+
+Ask user if there are more transactions to make and loop if necessary.
+```python
+    answer = input("Would you like to continue making transactions?\n")
+    # If user answers no, quit looping
+    if answer[0].lower() == 'n':
+        running = False
+```
+
+Finally, print the balance of the account.
+```python
+print("Total Balance: $", balance)
+```
+
+
+## 2. Tuples List
+
 ### Objectives
+Convert list of tuples to a dictionary
+* Keys must be the name of students
+* Values must be a list of tuples (subject, mark)
+
+### Approach
+Begin by creating the list of tuples
+```python
+tuple_list = list()
+tuple_list.append(('John',('Physics', 80)))
+tuple_list.append(('Daniel',('Science', 90)))
+tuple_list.append(('John',('Science', 95)))
+tuple_list.append(('Mark',('Maths', 100)))
+tuple_list.append(('Daniel',('History', 75)))
+tuple_list.append(('Mark',('Social', 95)))
+```
+
+Next create the empty dictionary
+```python
+dictionary = {}
+```
+Iterate through each item in the list of tuples
+```python
+for entry in tuple_list:
+```
+If the name hasn't been added to the dictionary, add it to the dictionary with a value of a list containing the second tuple value
+```python
+    if entry[0] not in dictionary.keys():
+        dictionary[entry[0]] = [entry[1]]
+
+```
+If the name is already added to the dictionary, append the second tuple value to the list associated with the name
+```python
+    else:
+        dictionary[entry[0]].append(entry[1])
+```
+Finally, print the dictionary.
+```python
+print(dictionary)
+```
+
+
+## 3. Students
+
+### Objectives
+Accept input from console to create lists of students attending "Python" class and "Web Application" class
+
+Find list of students attending both courses
+
+Find list of students who are not common in the courses
+
+### Approach
+First, save the course rosters by splitting the user input string by spaces
+```python
+string = input("Please enter Python students separated by a space.\n")
+python = string.split(" ")
+string = input("Please enter Web Application students separated by a space.\n")
+web_application = string.split(" ")
+```
+Second, to make finding the students in both or only one course easier, convert each list to a set.
+```python
+set_python = set(python)
+set_web_application = set(web_application)
+```
+Use set operations to find the intersection and symmetric difference.
+```python
+set_both = set_python & set_web_application
+set_not_common = set_python ^ set_web_application
+```
+Lastly, convert back to lists and print the results.
+```python
+both = list(set_both)
+not_common = list(set_not_common)
+
+print("Python Students: ", python)
+print("Web Application Students: ", web_application)
+print("Both Course Students: ", both)
+print("Students in One Course: ", not_common)
+```
+
+
+
+## 4. Substring
+
+### Objectives 
+Given a string, find the longest substring with no repeating characters
+
+### Approach
+Accept an input string from the console
+```python
+string = input("Please enter a string:\n")
+```
+Initialize all necessary variables
+*  First character by itself is taken as best substring and length is 1 initially
+```python
+best_chars = [string[0]]
+current_chars = [string[0]]
+current_length = 1
+best_length = 1
+```
+Iterate through all remaining letters of the given string
+```python
+for i in range(1, len(string)):
+```
+If the next character is not included in the current substring, add it to the current substring and increase length by one. 
+```python
+    if string[i] not in current_chars:
+        current_length += 1
+        current_chars.append(string[i])
+```
+If the next character is included in the current substring, first update the best substring if necessary. Then remove characters from the beginning of the current substring until the next character is not included anymore. Lastly, add the next character and increase length.
+```python
+    else:
+        if current_length > best_length:
+            best_chars = current_chars
+            best_length = current_length
+        # While the current character is in the current substring, remove letters from the beginning
+        while string[i] in current_chars:
+            current_chars = current_chars[1:]
+            current_length -= 1
+        # Finally add the current character to the substring and increase length
+        current_chars.append(string[i])
+        current_length += 1
+```
+Finally, convert the best list of characters into a string, and print.
+```python
+best_string = ""
+for char in best_chars:
+    best_string += char
+
+=print("Longest Substring with No Repeating Characters:", best_string)
+print("Length: ", best_length)
+```
 
 ## AirLine
 ### Objectives
