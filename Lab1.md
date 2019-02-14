@@ -52,12 +52,18 @@ Finally, the account balance is printed to the console.
 print("Total Balance: $%.2f" % balance)
 ```
 ### Input
+The expected input for this program is a list of transactions with the transaction type listed first, followed by a single space, and then a numerical amount. To copy and paste a log, each entry must occur on a new line.
 ```text
 Deposit 300
 Deposit 250
 Withdraw 100
 Deposit 50
 ```
+
+### Output
+After entering the transaction log given by the assignment, the expected output is to display an account balance of $500.
+![](https://github.com/Viral1101/CSS-5590-001-Python-Deep-Learning/blob/master/Lab1/Documentation/output-1.PNG)
+
 
 ## 2. Tuples List
 
@@ -67,7 +73,7 @@ Convert list of tuples to a dictionary
 * Values must be a list of tuples (subject, mark)
 
 ### Approach
-Begin by creating the list of tuples
+First, the list of tuples is initialized using a nested tuple where the student name is paired with a tuple containing their subject and current score.
 ```python
 tuple_list = list()
 tuple_list.append(('John',('Physics', 80)))
@@ -78,59 +84,63 @@ tuple_list.append(('Daniel',('History', 75)))
 tuple_list.append(('Mark',('Social', 95)))
 ```
 
-Next create the empty dictionary
+Next, an empty dictionary is initialized and we iterate over the list of tuples.
 ```python
 dictionary = {}
-```
-Iterate through each item in the list of tuples
-```python
 for entry in tuple_list:
 ```
-If the name hasn't been added to the dictionary, add it to the dictionary with a value of a list containing the second tuple value
+If the student name doesn't exist in the dictionary's keys, it is added to the dictionary with and assigned a value of a list containing the second tuple value
 ```python
     if entry[0] not in dictionary.keys():
         dictionary[entry[0]] = [entry[1]]
-
 ```
-If the name is already added to the dictionary, append the second tuple value to the list associated with the name
+
+If the student name is does exist in the dictionary's keys, the second tuple value is appended to the list associated with that key (student name) and we sort this value list.
 ```python
     else:
         dictionary[entry[0]].append(entry[1])
+        dictionary[entry[0]].sort()
 ```
-Finally, print the dictionary.
+
+Finally, the dictionary is printed to the console.
 ```python
 print(dictionary)
 ```
 
+### Output
+
+Using the `tuple_list` defined, the expected output is a dictionary of students mapped to a list of their classes and scores sorted alphabetically by class.
+
+```python
+{'John': [('Physics', 80), ('Science', 95)], 'Daniel': [('History', 75), ('Science', 90)], 'Mark': [('Maths', 100), ('Social', 95)]}
+```
 
 ## 3. Students
 
 ### Objectives
-Accept input from console to create lists of students attending "Python" class and "Web Application" class
-
-Find list of students attending both courses
-
-Find list of students who are not common in the courses
+Accept input from the console to create two lists of students attending "Python" class and "Web Application" class
+* Find a list of students attending both courses
+* Find a list of students who are not common in the courses
 
 ### Approach
-First, save the course rosters by splitting the user input string by spaces
+First, the user is prompted to generate course rosters by entering names (not full names), separated by a single space. Each prompt is then converted into a list of names by splitting the input at the space character.
 ```python
 string = input("Please enter Python students separated by a space.\n")
 python = string.split(" ")
 string = input("Please enter Web Application students separated by a space.\n")
 web_application = string.split(" ")
 ```
-Second, to make finding the students in both or only one course easier, convert each list to a set.
+Next, to make finding the students in both or only one course easier, each list is converted into a set.
 ```python
 set_python = set(python)
 set_web_application = set(web_application)
 ```
-Use set operations to find the intersection and symmetric difference.
+Using set operations, we can find the intersection and symmetric difference to identify students in both classes and those in only one respectively.
 ```python
 set_both = set_python & set_web_application
 set_not_common = set_python ^ set_web_application
 ```
-Lastly, convert back to lists and print the results.
+Finally, the sets are converted back to lists and the results are printed to the console.
 ```python
 both = list(set_both)
 not_common = list(set_not_common)
@@ -140,20 +150,28 @@ print("Web Application Students: ", web_application)
 print("Both Course Students: ", both)
 print("Students in One Course: ", not_common)
 ```
+### Input
+The user is prompted to enter students' names separated by a single space character. This requires the user to enter first/last names only or to use an underscore to separate first and last names.
 
+### Output
+Four lists are printed to the console. These include the list of students attending the Python course, the Web Applications course, those in both courses, and those in only one of the courses.
+
+![](https://github.com/Viral1101/CSS-5590-001-Python-Deep-Learning/blob/master/Lab1/Documentation/output-3.PNG)
 
 
 ## 4. Substring
 
 ### Objectives 
 Given a string, find the longest substring with no repeating characters
+* Display this substring
+* Display its length
 
 ### Approach
-Accept an input string from the console
+First, we prompt the user to enter any string from the console.
 ```python
 string = input("Please enter a string:\n")
 ```
-Initialize all necessary variables
+Then, we initialize all necessary variables.
 *  First character by itself is taken as best substring and length is 1 initially
 ```python
 best_chars = [string[0]]
@@ -161,17 +179,17 @@ current_chars = [string[0]]
 current_length = 1
 best_length = 1
 ```
-Iterate through all remaining letters of the given string
+Next, we iterate through all remaining letters of the given string.
 ```python
 for i in range(1, len(string)):
 ```
-If the next character is not included in the current substring, add it to the current substring and increase length by one. 
+If the next character is not included in the current substring, it is added to the current substring and the length is incremented by one. 
 ```python
     if string[i] not in current_chars:
         current_length += 1
         current_chars.append(string[i])
 ```
-If the next character is included in the current substring, first update the best substring if necessary. Then remove characters from the beginning of the current substring until the next character is not included anymore. Lastly, add the next character and increase length.
+If the next character is included in the current substring, first update the best substring if necessary. Then, remove characters from the beginning of the current substring until the next character is not included anymore. Lastly, add the next character and increase length.
 ```python
     else:
         if current_length > best_length:
@@ -191,9 +209,15 @@ best_string = ""
 for char in best_chars:
     best_string += char
 
-=print("Longest Substring with No Repeating Characters:", best_string)
+print("Longest Substring with No Repeating Characters:", best_string)
 print("Length: ", best_length)
 ```
+
+### Input
+The program expects input of a string of at least length 1.
+
+### Output
+The program will display the longest substring that does not contain any character repeats as well as the length of this substring.
 
 ## AirLine
 ### Objectives
@@ -300,8 +324,10 @@ Flight returns the flight id as well as collecting all of the above information 
     def __str__(self):
         return "Flight No: %d\n%s\n%s\n%s" % (self.__id, Route.__str__(self), Plane.__str__(self), Manifest.__str__(self))
 ```
+### Output
+The program displays the flight information as generated by the `__str__` methods of the classes. This includes the flight id, the route, the plane model and capacity, the current number of souls on board, the crew list, and the passenger list.
 
-
+![](https://github.com/Viral1101/CSS-5590-001-Python-Deep-Learning/blob/master/Lab1/Documentation/output-5.PNG)
 
 ## BeautifulSoup Table
 ### Objectives
