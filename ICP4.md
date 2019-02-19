@@ -53,3 +53,10 @@ print("Accuracy of SVM-RBF classifier on test set: {:.2f}".format(clf2.score(X_t
 | SVM-RBF - Training | 98% |
 | SVM-RBF - Test | 95% |
 
+![](https://github.com/Viral1101/CSS-5590-001-Python-Deep-Learning/blob/master/ICP4/Capture.PNG)
+
+## Naive Bayes vs. SVM
+Naive Bayes assumes that the features are independent of each other when they may not be, it is _naive_ of this interaction. SVM models the data on higher dimensions and looks for a linear boundary between classes, which may be represented non-linearly at lower dimensions.
+
+## RBF vs. Linear
+The linear SVM kernel uses parametric model, the RBF kernel is non-parametric. The iris data appears to have a strong linear component, making the parametric method more appropriate.
