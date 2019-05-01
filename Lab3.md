@@ -12,10 +12,10 @@ Problems 1-3 are done by Josh Reeves, 4-6 are done by Dave Walsh.
 
 ## Text Classification (CNN)
 
-# Objective
+### Objective
 Construct a CNN to classify the movie reviews dataset found on Kaggle https://www.kaggle.com/c/sentiment-analysis-on-movie-reviews/data.
 
-# Approach
+### Approach
 The data is loaded in as a tab-delimited CSV into a panda dataframe. Only the phrase and sentiment columns are needed, so they are selected.
 ```python
 train = pd.read_csv('./train.tsv', delimiter='\t', encoding='utf-8')
@@ -72,15 +72,15 @@ scores = model.evaluate(X_test, Y_test, verbose=1)
 print("Accuracy: %.2f%%" % (scores[1]*100))
 model.save('./model' + '.h5')
 ```
-# Model evaluation
+### Model evaluation
 
 
 ## Text Classification (LSTM)
 
-# Objective
+### Objective
 Construct a LSTM model to classify the movie reviews dataset modeled with CNN earlier. Dataset can be found on Kaggle https://www.kaggle.com/c/sentiment-analysis-on-movie-reviews/data.
 
-# Approach
+### Approach
 The text preprocessing is identical to that performed in CNN and won't be reiterated.
 
 The model is based on the LSTM skeleton in the ICP project. Features are embedded into the text sequences and the output layer is set with the number of expected outputs (sentiments 0-4).
@@ -108,10 +108,10 @@ score,acc = model.evaluate(X_test,Y_test,verbose=2,batch_size=batch)
 
 ## CNN vs LSTM and Tuning
 
-# Objective
+### Objective
 Compare the CNN model against the LSTM model and tune the hyperparameters.
 
-# Comparison
+### Comparison
 I tried a few different implementations of the CNN: adding more Conv1D layers with increasing neurons and other Pooling layers, more Dense layers to bring the neurons back down to the number of classes present, but the best accuracy I could get is 51.47%.
 
 The LSTM gave better results without much of a hassle, which makes some sense as it seems like LSTM is naturally better suited to text. This model gave an accuracy of 63.96% with the same epochs and batch size of 10 and 30 respectively.
