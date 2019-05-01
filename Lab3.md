@@ -73,7 +73,7 @@ print("Accuracy: %.2f%%" % (scores[1]*100))
 model.save('./model' + '.h5')
 ```
 ### Model evaluation
-
+The current model has an accuracy of 51.47%
 
 ## Text Classification (LSTM)
 
